@@ -65,7 +65,8 @@ Here is a personalized 5-day itinerary designed for Tokyo, Japan, focused on inc
 has_key = bool(st.session_state.get("api_key"))
 
 if not has_key:
-    st.info("💡 **Demo Mode Active**: You can chat with the planner! Enter a Gemini API Key in the sidebar to get real AI-generated plans. Currently using simulated mock responses.")
+    provider = st.session_state.get("api_provider", "Google Gemini")
+    st.info(f"💡 **Demo Mode Active**: You can chat with the planner! Enter a {provider} API Key in the sidebar to get real AI-generated plans. Currently using simulated mock responses.")
 
 # Custom template suggestions
 suggestions = [
