@@ -53,3 +53,9 @@ streamlit run app.py
 
 ### 4. Provide your API Key:
 Open the application in your browser and enter your **Google Gemini** or **Groq AI** API Key in the sidebar settings panel. You can also run the app in **Demo Mode** with fully functional mock databases.
+
+---
+
+## 👤 Owner / Developer
+- **Karthick** ([@Karthick-177](https://github.com/Karthick-177))
+
