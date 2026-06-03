@@ -664,11 +664,22 @@ def render_sidebar():
         if "groq_api_key" not in st.session_state:
             st.session_state["groq_api_key"] = sec_groq
             
-        if "api_key" not in st.session_state:
-            current_prov = st.session_state.get("api_provider", "Google Gemini")
-            st.session_state["api_key"] = sec_gemini if current_prov == "Google Gemini" else sec_groq
+        # Determine default provider dynamically based on available secrets
+        default_provider = "Google Gemini"
+        if sec_groq and not sec_gemini:
+            default_provider = "Groq AI"
+            
+        if "api_provider" not in st.session_state:
+            st.session_state["api_provider"] = default_provider
 
-        current_provider = st.session_state.get("api_provider", "Google Gemini")
+        if "api_key" not in st.session_state:
+            st.session_state["api_key"] = sec_gemini if st.session_state["api_provider"] == "Google Gemini" else sec_groq
+            if st.session_state["api_provider"] == "Groq AI" and "model_name" not in st.session_state:
+                st.session_state["model_name"] = "llama-3.3-70b-versatile"
+            elif "model_name" not in st.session_state:
+                st.session_state["model_name"] = "gemini-2.0-flash"
+
+        current_provider = st.session_state["api_provider"]
         provider_index = provider_options.index(current_provider) if current_provider in provider_options else 0
         
         selected_provider = st.selectbox(
