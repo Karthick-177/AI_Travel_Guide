@@ -43,7 +43,10 @@ def inject_custom_css():
     }
 
     /* --- Hide Streamlit Defaults --- */
-    #MainMenu, footer, header {visibility: hidden;}
+    #MainMenu, footer {visibility: hidden;}
+    header[data-testid="stHeader"] {
+        background-color: transparent !important;
+    }
     .stDeployButton {display: none;}
     div[data-testid="stToolbar"] {display: none;}
     div[data-testid="stDecoration"] {display: none;}
