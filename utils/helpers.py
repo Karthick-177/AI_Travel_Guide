@@ -646,18 +646,27 @@ def render_sidebar():
         st.markdown("#### ⚙️ Settings")
         provider_options = ["Google Gemini", "Groq AI"]
         
+        # Read keys from Streamlit secrets if available (for deployment default key hosting)
+        sec_gemini = ""
+        sec_groq = ""
+        try:
+            sec_gemini = st.secrets.get("GEMINI_API_KEY", "")
+        except Exception:
+            pass
+        try:
+            sec_groq = st.secrets.get("GROQ_API_KEY", "")
+        except Exception:
+            pass
+
         # Initialize provider-specific key storage
         if "gemini_api_key" not in st.session_state:
-            existing_key = st.session_state.get("api_key", "")
-            if existing_key.startswith("AIzaSy"):
-                st.session_state["gemini_api_key"] = existing_key
-                st.session_state["groq_api_key"] = ""
-            elif existing_key.startswith("gsk_"):
-                st.session_state["gemini_api_key"] = ""
-                st.session_state["groq_api_key"] = existing_key
-            else:
-                st.session_state["gemini_api_key"] = ""
-                st.session_state["groq_api_key"] = ""
+            st.session_state["gemini_api_key"] = sec_gemini
+        if "groq_api_key" not in st.session_state:
+            st.session_state["groq_api_key"] = sec_groq
+            
+        if "api_key" not in st.session_state:
+            current_prov = st.session_state.get("api_provider", "Google Gemini")
+            st.session_state["api_key"] = sec_gemini if current_prov == "Google Gemini" else sec_groq
 
         current_provider = st.session_state.get("api_provider", "Google Gemini")
         provider_index = provider_options.index(current_provider) if current_provider in provider_options else 0
